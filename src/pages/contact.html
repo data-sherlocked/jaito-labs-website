@@ -1,0 +1,114 @@
+<!--{"title":"Plan a project","description":"Tell Jaito Labs about your software or hardware project in a few quick steps, or get in touch directly.","nav":"contact","priority":0.9,"scripts":["assets/planner.js"]}-->
+<section class="page-hero is-red compact">
+  <div data-traces></div>
+  <div class="ph-text">
+    <p class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>Plan a project</p>
+    <h1>Plan your project</h1>
+    <p class="lead">Six short steps. Your answers become a clear brief we can reply to with real questions, not a sales pitch.</p>
+  </div>
+</section>
+
+<section class="band contact-band">
+  <div class="contact-grid">
+    <form class="planner" id="planner" action="mailto:{{email}}" method="post" enctype="text/plain" novalidate>
+      <div class="pl-head">
+        <p class="pl-count" id="pl-count">Step 1 of 6</p>
+        <button class="pl-reset" type="button" id="pl-reset" hidden>Start over</button>
+        <div class="pl-bar"><span id="pl-fill"></span></div>
+      </div>
+
+      <fieldset class="pl-step" data-step="1">
+        <legend>What do you need?</legend>
+        <div class="opts four">
+          <label class="opt"><input type="radio" name="need" value="Software"><span><svg class="ic" aria-hidden="true"><use href="#i-web"/></svg><b>Software</b><small>Web, mobile, cloud or desktop</small></span></label>
+          <label class="opt"><input type="radio" name="need" value="Hardware"><span><svg class="ic" aria-hidden="true"><use href="#i-pcb"/></svg><b>Hardware</b><small>Boards, firmware, enclosures</small></span></label>
+          <label class="opt"><input type="radio" name="need" value="Software and hardware"><span><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><b>Both</b><small>A device and its app</small></span></label>
+          <label class="opt"><input type="radio" name="need" value="Not sure yet"><span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><b>Not sure yet</b><small>Help me work it out</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pl-step" data-step="2">
+        <legend>Where is the project now?</legend>
+        <div class="opts two">
+          <label class="opt"><input type="radio" name="stage" value="Just an idea"><span><svg class="ic" aria-hidden="true"><use href="#i-design"/></svg><b>Just an idea</b><small>Nothing written down yet</small></span></label>
+          <label class="opt"><input type="radio" name="stage" value="Sketches or a spec"><span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><b>Sketches or a spec</b><small>Requirements, drawings or notes</small></span></label>
+          <label class="opt"><input type="radio" name="stage" value="A working prototype"><span><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg><b>A working prototype</b><small>It works, but needs to be real</small></span></label>
+          <label class="opt"><input type="radio" name="stage" value="An existing product that needs work"><span><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg><b>An existing product</b><small>Needs fixes or new features</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pl-step" data-step="3">
+        <legend>What should it include?</legend>
+        <p class="pl-help">Pick as many as apply.</p>
+        <div class="chips">
+          <label><input type="checkbox" name="includes" value="Web app"><span>Web app</span></label>
+          <label><input type="checkbox" name="includes" value="Mobile app"><span>Mobile app</span></label>
+          <label><input type="checkbox" name="includes" value="Cloud or API"><span>Cloud or API</span></label>
+          <label><input type="checkbox" name="includes" value="Dashboard"><span>Dashboard</span></label>
+          <label><input type="checkbox" name="includes" value="Desktop tool"><span>Desktop tool</span></label>
+          <label><input type="checkbox" name="includes" value="Circuit board"><span>Circuit board</span></label>
+          <label><input type="checkbox" name="includes" value="Firmware"><span>Firmware</span></label>
+          <label><input type="checkbox" name="includes" value="Enclosure"><span>Enclosure</span></label>
+          <label><input type="checkbox" name="includes" value="Test fixture"><span>Test fixture</span></label>
+          <label><input type="checkbox" name="includes" value="Sensors or IoT"><span>Sensors or IoT</span></label>
+          <label><input type="checkbox" name="includes" value="Small-batch production"><span>Small-batch production</span></label>
+          <label><input type="checkbox" name="includes" value="Not sure"><span>Not sure</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pl-step" data-step="4">
+        <legend>When do you need it?</legend>
+        <div class="opts four">
+          <label class="opt"><input type="radio" name="timeline" value="As soon as possible"><span><b>As soon as possible</b></span></label>
+          <label class="opt"><input type="radio" name="timeline" value="In 1 to 3 months"><span><b>In 1 to 3 months</b></span></label>
+          <label class="opt"><input type="radio" name="timeline" value="In 3 to 6 months"><span><b>In 3 to 6 months</b></span></label>
+          <label class="opt"><input type="radio" name="timeline" value="Flexible"><span><b>Flexible</b></span></label>
+        </div>
+        <label class="field" for="pl-budget">Budget (optional)<input id="pl-budget" name="budget" autocomplete="off" placeholder="A range or an upper limit"></label>
+      </fieldset>
+
+      <fieldset class="pl-step" data-step="5">
+        <legend>About you and the project</legend>
+        <div class="row">
+          <label class="field" for="pl-name">Name<input id="pl-name" name="name" autocomplete="name" required></label>
+          <label class="field" for="pl-email">Email<input id="pl-email" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="row">
+          <label class="field" for="pl-company">Company (optional)<input id="pl-company" name="company" autocomplete="organization"></label>
+          <label class="field" for="pl-phone">Phone (optional)<input id="pl-phone" name="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label class="field" for="pl-details">Tell us about the project<textarea id="pl-details" name="details" rows="5" required placeholder="What problem should it solve, who will use it, and anything you have tried so far."></textarea></label>
+        <label class="hp" for="pl-bot">Leave this empty<input id="pl-bot" name="bot-field" tabindex="-1" autocomplete="off"></label>
+      </fieldset>
+
+      <fieldset class="pl-step" data-step="6">
+        <legend>Check your brief</legend>
+        <dl class="review" id="pl-review"></dl>
+      </fieldset>
+
+      <div class="pl-nav">
+        <button class="btn" type="button" id="pl-back">Back</button>
+        <button class="btn primary" type="button" id="pl-next">Next{{arrow}}</button>
+        <button class="btn primary" type="submit" id="pl-send">Send brief{{arrow}}</button>
+      </div>
+      <p class="status" id="pl-status" role="status" aria-live="polite"></p>
+      <div class="pl-fallback" id="pl-fallback" hidden>
+        <button class="btn" type="button" id="pl-copy">Copy brief</button>
+        <a class="btn" id="pl-mail" href="mailto:{{email}}">Open email app</a>
+      </div>
+      <div class="pl-done" id="pl-done" tabindex="-1" hidden></div>
+    </form>
+
+    <aside class="reach">
+      <h2>Prefer to talk first?</h2>
+      <ul class="reach-list">{{contact-items}}</ul>
+      <h3>What happens next</h3>
+      <ol class="next">
+        <li>We read your brief and look at what you have so far.</li>
+        <li>We reply with questions, or suggest a time to talk.</li>
+        <li>If it is a good fit, we send a written scope and estimate.</li>
+      </ol>
+    </aside>
+  </div>
+  {{netlify-form}}
+</section>

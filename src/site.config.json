@@ -1,0 +1,21 @@
+{
+  "siteName": "Jaito Labs",
+  "siteUrl": "https://www.jaitolabs.com",
+  "email": "hello@jaitolabs.com",
+  "phone": "",
+  "whatsapp": "",
+  "city": "",
+  "address": "",
+  "hours": "",
+  "linkedin": "",
+  "github": "",
+  "form": {
+    "provider": "netlify",
+    "formspreeEndpoint": ""
+  },
+  "analytics": {
+    "plausibleDomain": "",
+    "ga4Id": ""
+  },
+  "showSampleNotes": true
+}

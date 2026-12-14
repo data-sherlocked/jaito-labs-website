@@ -1,0 +1,21 @@
+<!--{"title":"Work","description":"Products and projects by Jaito Labs: tools, devices and apps that combine software and hardware.","nav":"work","priority":0.7}-->
+<section class="page-hero is-grey compact">
+  <div class="ph-text">
+    <p class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>Work</p>
+    <h1>Products and projects</h1>
+    <p class="lead">Tools, devices and apps, some of them our own products and some built with clients.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="filters" role="group" aria-label="Filter work">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-filter="Product" aria-pressed="false">Products</button>
+    <button class="chip" type="button" data-filter="Project" aria-pressed="false">Projects</button>
+  </div>
+  <div class="work-grid" id="work-grid">
+    {{work-grid}}
+  </div>
+</section>
+
+{{> cta}}

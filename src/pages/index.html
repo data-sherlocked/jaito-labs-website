@@ -1,0 +1,100 @@
+<!--{"title":"Home","description":"Jaito Labs designs and builds software and hardware tools: web, mobile and cloud apps, custom electronics, embedded firmware and connected devices.","nav":"home","priority":1.0,"scripts":["assets/device3d.js"]}-->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1>Software and hardware tools, designed and built in one lab.</h1>
+    <p class="lead">Jaito Labs is an engineering company. We write web, mobile and cloud software, design custom electronics, and program the firmware that connects them: one team from circuit board to app screen.</p>
+    <div class="actions">
+      <a class="btn primary" href="contact.html">Plan a project{{arrow}}</a>
+      <a class="btn" href="#device">Take a tool apart</a>
+    </div>
+    <ul class="disc">
+      <li><a href="software.html"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-web"/></svg></span>Software</a></li>
+      <li><a href="hardware.html"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-pcb"/></svg></span>Hardware</a></li>
+      <li><a href="#systems"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span>Firmware</a></li>
+    </ul>
+  </div>
+  {{> hero-art}}
+</section>
+
+{{> ticker}}
+
+<section class="band" id="build">
+  <div class="split">
+    <h2>What we build</h2>
+    <p class="lead">Two disciplines under one roof. Bring us a software project, a hardware project, or a product that needs both.</p>
+  </div>
+  <div class="duo">
+    <a class="duo-card" href="software.html">
+      <div class="duo-art">{{> editor}}</div>
+      <h3>Software</h3>
+      <p>Web, mobile, cloud and desktop apps, including apps that talk to hardware over Bluetooth, Wi-Fi or USB.</p>
+      <span class="more">Explore software{{arrow}}</span>
+    </a>
+    <a class="duo-card is-dark" href="hardware.html">
+      <div class="duo-art">{{> scope}}</div>
+      <h3>Hardware</h3>
+      <p>Circuit boards, embedded firmware, enclosures, test tools and first production runs.</p>
+      <span class="more">Explore hardware{{arrow}}</span>
+    </a>
+  </div>
+</section>
+
+<section class="band dark device" id="device">
+  <div class="split">
+    <h2>Take a tool apart</h2>
+    <p class="lead">Drag to turn it and slide to separate the layers. Every part of this handheld meter, from the circuit board to the enclosure, is the kind of thing we design and build.</p>
+  </div>
+  <div class="d3">
+    <div class="d3-stage" id="d3-stage">
+      <canvas id="d3-canvas" role="img" aria-label="Interactive 3D model of a handheld measuring tool. Drag to rotate it."></canvas>
+      <div class="d3-labels" id="d3-labels" aria-hidden="true"></div>
+      <p class="d3-status" id="d3-status">Loading the 3D model…</p>
+      <p class="d3-hint" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-rotate"/></svg>Drag to rotate</p>
+    </div>
+    <div class="d3-side">
+      <label class="d3-range" for="d3-explode">Separate the layers
+        <input type="range" id="d3-explode" min="0" max="100" value="35">
+      </label>
+      <div class="actions">
+        <button class="btn" id="d3-spin" type="button" aria-pressed="true">Auto-rotate on</button>
+        <button class="btn" id="d3-reset" type="button">Reset view</button>
+      </div>
+      <ol class="parts" id="d3-parts">
+        <li data-part="lid" tabindex="0"><b>Enclosure lid</b><span>A tough shell with the display window, buttons and probe jacks.</span></li>
+        <li data-part="display" tabindex="0"><b>Display</b><span>Shows live readings and waveforms.</span></li>
+        <li data-part="pcb" tabindex="0"><b>Custom PCB</b><span>Processor, measurement circuits, power and USB-C on one board.</span></li>
+        <li data-part="battery" tabindex="0"><b>Battery</b><span>A rechargeable cell, charged over USB-C.</span></li>
+        <li data-part="base" tabindex="0"><b>Base</b><span>Holds the board and battery, with screw bosses and a port opening.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band grey" id="systems">
+  <div class="split">
+    <h2>One team for every layer of a connected product</h2>
+    <p class="lead">Connected products usually break at the handoffs, where the board, the firmware and the app were each built on different assumptions. At Jaito Labs the same people plan the circuit, the code and the interface, so they agree from the first day.</p>
+  </div>
+  {{> flow}}
+</section>
+
+<section class="band" id="process">
+  <div class="split">
+    <h2>How a project runs</h2>
+    <p class="lead">Every project moves through the same five stages. You see working results early and decide at each stage what happens next.</p>
+  </div>
+  {{> timeline}}
+</section>
+
+<section class="band grey" id="work">
+  <div class="split">
+    <h2>Products and projects</h2>
+    <p class="lead">The kind of tools, devices and apps we make.</p>
+  </div>
+  <div class="work-grid">
+    {{work-preview}}
+  </div>
+  <p class="more-row"><a class="btn" href="work.html">See all work{{arrow}}</a></p>
+</section>
+
+{{> cta}}

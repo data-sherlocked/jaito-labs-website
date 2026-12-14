@@ -1,0 +1,47 @@
+<!--{"title":"Hardware","description":"Custom electronics, PCB design, embedded firmware, prototypes, test tools and small-batch production from Jaito Labs.","nav":"hardware","priority":0.8}-->
+<section class="page-hero is-dark">
+  <div class="ph-text">
+    <p class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>Hardware</p>
+    <h1>Electronics and tools, from sketch to first production run</h1>
+    <p class="lead">Circuit boards, firmware, enclosures and test equipment, designed from the start to be built, tested and repaired.</p>
+    <div class="actions"><a class="btn primary" href="contact.html">Plan a project{{arrow}}</a><a class="btn" href="#services">What we build</a></div>
+  </div>
+  <div class="ph-art">{{> scope}}</div>
+</section>
+
+<section class="band" id="services">
+  <div class="split">
+    <div>
+      <h2>What we build</h2>
+      <p class="lead">Hardware for labs, workshops, production lines and products in the field.</p>
+    </div>
+    {{> hardware-items}}
+  </div>
+</section>
+
+<section class="band grey">
+  <div class="split">
+    <h2>From prototype to production</h2>
+    <p class="lead">Hardware is built in stages, each one reducing risk before money is spent on the next.</p>
+  </div>
+  <ol class="stairs">
+    <li style="--w:25%"><span class="bar"></span><h3>Proof of concept</h3><p>Development kits and breadboards show that the idea works.</p></li>
+    <li style="--w:50%"><span class="bar"></span><h3>Prototype</h3><p>A custom board in a 3D-printed enclosure, tested on the bench and in your hands.</p></li>
+    <li style="--w:75%"><span class="bar"></span><h3>Pilot run</h3><p>A small batch that tests assembly and finds problems while they are cheap to fix.</p></li>
+    <li style="--w:100%"><span class="bar"></span><h3>Production</h3><p>Documentation, test fixtures and support for your manufacturer.</p></li>
+  </ol>
+</section>
+
+<section class="band">
+  <div class="split">
+    <h2>What you get</h2>
+    <div class="feature-grid two">
+      <article><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-pcb"/></svg></span><h3>Schematics and board files</h3><p>Source design files plus the outputs a manufacturer needs.</p></article>
+      <article><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-stack"/></svg></span><h3>Bill of materials</h3><p>Every part, with alternatives where supply is tight.</p></article>
+      <article><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span><h3>Firmware source</h3><p>Readable, commented code with build and flashing instructions.</p></article>
+      <article><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Test procedures</h3><p>Steps and fixtures to check every unit before it ships.</p></article>
+    </div>
+  </div>
+</section>
+
+{{> cta}}

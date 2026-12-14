@@ -1,0 +1,34 @@
+<!--{"title":"About","description":"About Jaito Labs, the team behind it, and answers to common questions about working with us.","nav":"about","priority":0.7}-->
+<section class="page-hero">
+  <div class="ph-text">
+    <p class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>About</p>
+    <h1>About Jaito Labs</h1>
+    <p class="big">Jaito Labs builds software and hardware tools for companies, labs, workshops and makers who need something built properly.</p>
+    <p class="lead">Many projects need both: an instrument and the app that reads it, a device and the dashboard that manages it. Some need only one. Either way, you work with engineers who understand both sides, and you get clear plans, working demos and full documentation along the way.</p>
+  </div>
+  <div class="ph-art">{{> logo-art}}</div>
+</section>
+
+<section class="band grey" id="team">
+  <div class="split">
+    <h2>The team</h2>
+    <p class="lead">The people who will scope your project, design it and build it.</p>
+  </div>
+  <div class="team">
+    {{team}}
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="split">
+    <div>
+      <h2>Questions people ask</h2>
+      <p class="lead">Something else on your mind? Email <a href="mailto:{{email}}">{{email}}</a>.</p>
+    </div>
+    <div class="faq">
+      {{faq}}
+    </div>
+  </div>
+</section>
+
+{{> cta}}

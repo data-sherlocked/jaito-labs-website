@@ -1,0 +1,93 @@
+{
+  "work": [
+    {
+      "type": "Product",
+      "title": "Bench meter",
+      "summary": "A handheld voltage and current meter with a custom board, a rugged enclosure and a phone app that logs every reading.",
+      "tags": ["Hardware", "Firmware", "Mobile app"],
+      "icon": "i-meter",
+      "link": "",
+      "sample": true
+    },
+    {
+      "type": "Project",
+      "title": "Wireless sensor kit",
+      "summary": "Battery-powered temperature and humidity sensors that report to a cloud dashboard, with alerts when a reading goes out of range.",
+      "tags": ["PCB design", "Firmware", "Cloud", "Dashboard"],
+      "icon": "i-radio",
+      "link": "",
+      "sample": true
+    },
+    {
+      "type": "Project",
+      "title": "Production test fixture",
+      "summary": "A test jig and desktop app that checks every board at the end of the line and prints a pass or fail label.",
+      "tags": ["Test tools", "Desktop app"],
+      "icon": "i-check",
+      "link": "",
+      "sample": true
+    },
+    {
+      "type": "Project",
+      "title": "Orders and stock web app",
+      "summary": "A web app for a small manufacturer to track orders, stock and deliveries in one place, replacing a set of spreadsheets.",
+      "tags": ["Web app", "Cloud"],
+      "icon": "i-dash",
+      "link": "",
+      "sample": true
+    }
+  ],
+  "team": [
+    {
+      "name": "Your name",
+      "role": "Founder",
+      "bio": "Two or three sentences about your background: what you have built, what you are best at, and why you started Jaito Labs.",
+      "photo": "",
+      "initials": "JL",
+      "linkedin": "",
+      "sample": true
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you take on small projects?",
+      "a": "Yes. A small, well-defined project is often the best way to start working together. Tell us what you need and we will say honestly whether we are a good fit.",
+      "sample": true
+    },
+    {
+      "q": "Can you do only software, or only hardware?",
+      "a": "Yes. Many projects need both, but plenty need only an app, only a board, or only firmware for hardware you already have.",
+      "sample": true
+    },
+    {
+      "q": "Who owns the code and designs?",
+      "a": "You do, once the project is paid for. Source code, schematics, board files and documentation are handed over at the end of the project.",
+      "sample": true
+    },
+    {
+      "q": "Will you sign an NDA?",
+      "a": "Yes. We are happy to sign a mutual NDA before you share the details of your idea.",
+      "sample": true
+    },
+    {
+      "q": "How is a project priced?",
+      "a": "After the Discover stage we send a written estimate. Well-defined work is usually quoted at a fixed price; open-ended work is billed for the time spent, with regular updates.",
+      "sample": true
+    },
+    {
+      "q": "How long does a project take?",
+      "a": "It depends on scope. Software prototypes can come together quickly; hardware takes longer because boards have to be made and parts have to arrive. The estimate includes a timeline.",
+      "sample": true
+    },
+    {
+      "q": "Can you help with an existing product?",
+      "a": "Yes. We can review existing code or hardware, fix problems, add features or prepare a design for production.",
+      "sample": true
+    },
+    {
+      "q": "Do you support products after launch?",
+      "a": "Yes. We offer ongoing updates, monitoring and fixes, agreed separately once the product is live.",
+      "sample": true
+    }
+  ]
+}

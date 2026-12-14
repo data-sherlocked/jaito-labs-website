@@ -1,0 +1,19 @@
+# Netlify: builds the pages from src/ and publishes site/.
+# The project planner sends briefs through Netlify Forms (see README).
+[build]
+  command = "node build.mjs"
+  publish = "site"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

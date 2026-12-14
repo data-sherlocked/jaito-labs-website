@@ -1,0 +1,15 @@
+{
+  "name": "jaito-labs-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Jaito Labs: software and hardware tools.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && node tools/serve.mjs",
+    "images": "node tools/make-images.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

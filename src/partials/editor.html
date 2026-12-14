@@ -1,0 +1,9 @@
+<div class="editor" aria-hidden="true">
+        <div class="ed-bar"><i></i><i></i><i></i><span>meter-app / sync.ts</span></div>
+<pre id="code"><span class="ln"><span class="c">// read the tool, send to the app</span></span><span class="ln"><span class="k">const </span>v <span class="o">= </span><span class="k">await </span>meter.<span class="f">read</span>(<span class="s">'volts'</span>);</span><span class="ln"><span class="k">await </span>api.<span class="f">post</span>(<span class="s">'/readings'</span>, { v });</span><span class="ln">chart.<span class="f">push</span>(v);</span><span class="ln"><span class="k">if </span>(v <span class="o">&gt; </span>limit) <span class="f">alert</span>(<span class="s">'Over limit'</span>);<span class="caret"></span></span></pre>
+        <div class="mini">
+          <span>Live voltage</span>
+          <b id="mini-v">3.31 V</b>
+          <svg viewBox="0 0 120 36" preserveAspectRatio="none"><polyline id="mini-line" points="0,21 9.2,18 18.5,24 27.7,15 36.9,18 46.2,12 55.4,21 64.6,18 73.8,15 83.1,21 92.3,18 101.5,24 110.8,18 120,18"/></svg>
+        </div>
+      </div>
