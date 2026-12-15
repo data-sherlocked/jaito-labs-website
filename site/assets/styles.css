@@ -373,7 +373,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .legend dd{margin:0}
 .legend .pstatus{position:static;border:1.5px solid var(--ink)}
 .sample-note{grid-column:1/-1;margin:0;padding:8px 12px;border:2px dashed var(--line);font-size:14px;color:var(--muted)}
-.more-row{margin:32px 0 0}
+.more-row{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 18px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
 .chip:hover{background:var(--grey)}
@@ -517,6 +517,15 @@ html:not(.js) #pl-next,html:not(.js) #pl-back,html:not(.js) .pl-head{display:non
 .next li{position:relative;padding:0 0 16px 24px;color:var(--muted)}
 .next li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
 @media (max-width:900px){.reach{position:static}}
+
+/* tester sign-up */
+.tester h2{font-size:clamp(24px,2.6vw,32px)}
+.field small,.form-note{font-size:14px;font-weight:400;color:var(--muted)}
+.form-note{margin:0}
+.ts-group{display:grid;gap:10px}
+.ts-group legend{padding:0;margin-bottom:10px;font-weight:600}
+.ts-group[aria-invalid=true] .chips span{border-color:var(--red)}
+.reach p{margin:0;color:var(--muted)}
 
 /* privacy and other prose */
 .prose{display:grid;gap:16px;max-width:760px}

@@ -2,7 +2,7 @@
 
 A fast static website for Jaito Labs, with no frameworks and no dependencies. A small Node script builds the pages from `src/` into `site/`, which is what gets deployed.
 
-**Pages:** Home, Software, Hardware, Products, About (team and FAQ), Plan a project (the project planner), Privacy, 404.
+**Pages:** Home, Software, Hardware, Products, About (team and FAQ), Plan a project (the project planner), Test our apps (tester sign-up), Privacy, 404.
 
 ## Quick start
 
@@ -63,6 +63,12 @@ The page text lives in `src/pages/*.html`, and shared pieces (hero drawing, call
 
 The planner only says "sent" when the service confirms it. If sending fails (or the site runs somewhere the provider is not available), it offers to copy the brief or open an email to you instead, so no brief is lost. A hidden honeypot field filters simple spam bots.
 
+## Tester sign-up
+
+`testers.html` collects the people who will test an app before it is released: their name, the email they use on Google Play or TestFlight, their phone (Android, iPhone or both) and an optional WhatsApp number. It sends through the same `form.provider` as the planner: on Netlify, sign-ups appear under **Forms** as `tester-signup`. Share the page's link to recruit testers.
+
+A new personal Google Play developer account can only release an app after a closed test with at least 12 testers who have stayed opted in for the last 14 days in a row, so recruit 15 to 20 to leave room for drop-outs. Paste the sign-up emails into the closed test's tester list in Play Console (or add them as external testers in TestFlight), then send everyone the opt-in link.
+
 ## Images and icons
 
 `site/og-image.png` (the picture shown when someone shares a link), `site/icon-192.png`, `site/icon-512.png` and `site/apple-touch-icon.png` are already generated. To regenerate them after changing the logo or headline:
@@ -98,6 +104,7 @@ Then point your domain at the host, and set `siteUrl` to match.
 - [ ] FAQ answers checked
 - [ ] Privacy policy reviewed (`src/pages/privacy.html` is a template, not legal advice)
 - [ ] Planner tested on the live site: send yourself a test brief
+- [ ] Tester sign-up tested on the live site
 - [ ] Analytics set up, if wanted (and mentioned in the privacy policy)
 
 ## How it is built
@@ -106,5 +113,6 @@ Then point your domain at the host, and set `siteUrl` to match.
 - `site/assets/styles.css`: all styles, with light and dark themes.
 - `site/assets/main.js`: menu, scroll effects, animations, product filters.
 - `site/assets/planner.js`: the project planner.
+- `site/assets/testers.js`: the tester sign-up form.
 - `site/assets/device3d.js`: the 3D "Take a tool apart" section on the home page. It loads three.js from a CDN only when the section comes into view, and falls back to a message on devices without WebGL.
 - Animations are turned off for visitors who ask their system for reduced motion.

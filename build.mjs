@@ -88,6 +88,9 @@ const blocks = {
   'netlify-form': cfg.form.provider === 'netlify' ? `<form name="project-brief" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="bot-field"><input name="need"><input name="stage"><input name="includes"><input name="timeline"><input name="budget">
   <input name="name"><input name="email"><input name="company"><input name="phone"><textarea name="details"></textarea><textarea name="brief"></textarea>
+</form>` : '',
+  'netlify-tester-form': cfg.form.provider === 'netlify' ? `<form name="tester-signup" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="name"><input name="email"><input name="platform"><input name="phone">
 </form>` : ''
 };
 
@@ -191,7 +194,7 @@ ${body.trim()}
     </div>
     <div>
       <h3>Company</h3>
-      <ul><li><a href="about.html">About</a></li><li><a href="contact.html">Plan a project</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+      <ul><li><a href="about.html">About</a></li><li><a href="contact.html">Plan a project</a></li><li><a href="testers.html">Test our apps</a></li><li><a href="privacy.html">Privacy</a></li></ul>
     </div>
     <div>
       <h3>Get in touch</h3>

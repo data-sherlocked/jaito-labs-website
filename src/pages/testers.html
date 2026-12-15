@@ -1,0 +1,66 @@
+<!--{"title":"Test our apps","description":"Try Jaito Labs apps on your Android phone or iPhone before they launch, and tell us what to fix.","nav":"testers","priority":0.5,"scripts":["assets/testers.js"]}-->
+<section class="page-hero is-red compact">
+  <div data-traces></div>
+  <div class="ph-text">
+    <p class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>Test our apps</p>
+    <h1>Test our apps before launch</h1>
+    <p class="lead">Try new Jaito Labs apps on your phone before anyone else, and tell us what to fix. Signing up takes a minute.</p>
+  </div>
+</section>
+
+<section class="band contact-band">
+  <div class="contact-grid">
+    <form class="planner tester" id="tester" action="mailto:{{email}}" method="post" enctype="text/plain" novalidate>
+      <h2>Sign up as a tester</h2>
+
+      <label class="field" for="ts-name">Name<input id="ts-name" name="name" autocomplete="name" required></label>
+
+      <label class="field" for="ts-email">Email
+        <small>On Android, use the Gmail or Google account that is signed in to the Play Store on your phone. On iPhone, any email works: the TestFlight invite goes there.</small>
+        <input id="ts-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      </label>
+
+      <fieldset class="ts-group" id="ts-platform">
+        <legend>Your phone</legend>
+        <div class="chips">
+          <label><input type="radio" name="platform" value="Android" required><span>Android</span></label>
+          <label><input type="radio" name="platform" value="iPhone"><span>iPhone</span></label>
+          <label><input type="radio" name="platform" value="Android and iPhone"><span>Both</span></label>
+        </div>
+      </fieldset>
+
+      <label class="field" for="ts-phone">WhatsApp number (optional)
+        <small>So we can tell you when a new test version is ready.</small>
+        <input id="ts-phone" name="phone" type="tel" autocomplete="tel">
+      </label>
+
+      <label class="hp" for="ts-bot">Leave this empty<input id="ts-bot" name="bot-field" tabindex="-1" autocomplete="off"></label>
+
+      <div class="pl-nav">
+        <button class="btn primary" type="submit" id="ts-send">Sign me up{{arrow}}</button>
+      </div>
+      <p class="form-note">We use these details only to invite you to tests and ask how they went. See our <a href="privacy.html">privacy policy</a>.</p>
+      <p class="status" id="ts-status" role="status" aria-live="polite"></p>
+      <div class="pl-fallback" id="ts-fallback" hidden>
+        <button class="btn" type="button" id="ts-copy">Copy my details</button>
+        <a class="btn" id="ts-mail" href="mailto:{{email}}">Open email app</a>
+      </div>
+      <div class="pl-done" id="ts-done" tabindex="-1" hidden></div>
+    </form>
+
+    <aside class="reach">
+      <h2>How testing works</h2>
+      <ol class="next">
+        <li>Sign up here. We add you to the test of the next app that is ready.</li>
+        <li>We send you an invite: a link to join the test on Google Play, or a TestFlight invite on iPhone.</li>
+        <li>Join the test, install the app from the Play Store or TestFlight, and use it as you normally would.</li>
+        <li>Keep the app installed and stay in the test for at least 14 days, and tell us what breaks or confuses you.</li>
+      </ol>
+      <h3>Why 14 days?</h3>
+      <p>Before we can release a new app on Google Play, Google requires at least 12 people to test it for 14 days in a row. If too many testers leave early, the count starts again, so staying in for the whole time is the biggest help you can give us.</p>
+      <h3>Leaving a test</h3>
+      <p>You can leave any time: on Android from the same invite link, and on iPhone in the TestFlight app. To have your details removed, email <a href="mailto:{{email}}">{{email}}</a>.</p>
+    </aside>
+  </div>
+  {{netlify-tester-form}}
+</section>
