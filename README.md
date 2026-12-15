@@ -22,7 +22,7 @@ You only need two files for day-to-day changes. Rebuild after editing either one
 
 | Key | What it does |
 | --- | --- |
-| `siteUrl` | Your real domain, such as `https://www.jaitolabs.com`. Used for share links, the sitemap and search engines. **Placeholder: change it.** |
+| `siteUrl` | Your real domain, such as `https://www.jaitolabs.com`. Used for share links, the sitemap and search engines. **Placeholder: change it.** On Netlify, Vercel and GitHub Pages the build uses the address the host gives it instead, so links are right before you have a domain. |
 | `email` | Shown across the site and used for the planner's email fallback. **`hello@jaitolabs.com` is a placeholder: change it.** |
 | `phone`, `whatsapp` | Optional. Shown on the contact page and in the footer. Setting `whatsapp` (any format, such as `+91 98765 43210`) also adds a floating WhatsApp chat button. |
 | `city`, `address`, `hours` | Optional. Shown on the contact page; `city` also appears in the footer. |
@@ -85,7 +85,7 @@ The repository includes settings for three hosts. Each one runs `node build.mjs`
 
 - **Netlify** (recommended: the planner works with no extra setup): add the repository as a new site in Netlify. `netlify.toml` already holds the settings. Then turn on form notifications in **Forms**.
 - **Vercel**: import the repository. `vercel.json` holds the settings. Set `form.provider` to `formspree` (or `mailto`).
-- **GitHub Pages**: push to `main`, then in the repository open **Settings > Pages** and choose **GitHub Actions** as the source. `.github/workflows/pages.yml` does the rest. Set `form.provider` to `formspree` (or `mailto`).
+- **GitHub Pages**: the workflow in `.github/workflows/pages.yml` builds the site on every push to `main`. To publish it, open **Settings > Pages** in the repository, choose **GitHub Actions** as the source, then re-run the workflow from the **Actions** tab. Until Pages is on, the workflow only checks that the site builds. On a free GitHub plan the repository must be public. Set `form.provider` to `formspree` (or `mailto`).
 
 Then point your domain at the host, and set `siteUrl` to match.
 

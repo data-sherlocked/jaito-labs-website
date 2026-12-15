@@ -1,5 +1,6 @@
-# GitHub Pages: builds the site and publishes site/ on every push to main.
-# Turn it on in the repository: Settings > Pages > Source: GitHub Actions.
+# GitHub Pages: builds the site on every push to main, and publishes site/ when Pages is turned on.
+# To publish here: Settings > Pages > Source: GitHub Actions, then run this workflow again (Actions tab).
+# While Pages is off, the workflow still checks that the site builds, and skips publishing.
 name: Deploy to GitHub Pages
 
 on:
@@ -24,13 +25,40 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: node build.mjs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+          node-version: 22
+
+      - name: Check whether GitHub Pages is turned on
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if out=$(gh api "repos/$GITHUB_REPOSITORY/pages" 2>&1); then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          elif echo "$out" | grep -q "Not Found"; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Built, not published::GitHub Pages is off for this repository. To publish the site here, open Settings > Pages, choose GitHub Actions as the source, then run this workflow again."
+          else
+            echo "$out"
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - id: configure
+        if: steps.pages.outputs.enabled == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Build the site
+        run: node build.mjs
+        env:
+          SITE_URL: ${{ steps.configure.outputs.base_url }}
+
+      - if: steps.pages.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
       - id: deployment
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/deploy-pages@v4

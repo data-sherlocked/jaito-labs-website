@@ -13,7 +13,14 @@ const cfg = JSON.parse(readFileSync(join(src, 'site.config.json'), 'utf8'));
 const content = JSON.parse(readFileSync(join(src, 'content.json'), 'utf8'));
 const year = new Date().getFullYear();
 const today = new Date().toLocaleDateString('en-CA');
-const base = cfg.siteUrl.replace(/\/$/, '');
+// The site's public address: SITE_URL if set (the GitHub Pages workflow sets it), else the address Netlify
+// or Vercel gives the build, else siteUrl from the config. Canonical links, share images and the sitemap use it.
+const hostUrl = process.env.SITE_URL
+  || (process.env.NETLIFY === 'true' && process.env.URL)
+  || (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL)
+  || cfg.siteUrl;
+const base = hostUrl.replace(/\/$/, '');
+const basePath = new URL(base + '/').pathname; // "/" on a domain of its own, "/repo-name/" on a GitHub project page
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const jsonScript = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -126,7 +133,7 @@ function layout(meta, body) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${meta.base ? `<base href="${esc(meta.base)}">\n` : ''}<title>${esc(title)}</title>
+${meta.base ? `<base href="${esc(meta.base === '/' ? basePath : meta.base)}">\n` : ''}<title>${esc(title)}</title>
 <meta name="claude:search" content="Multi-page company website for Jaito Labs, an engineering firm that builds software and hardware tools. Visitors explore software, hardware and connected-product services, rotate and explode an interactive 3D model of a handheld tool, browse a catalogue of 24 products from forecasting and AI tools to Tamil-first consumer apps, meet the team, read FAQs and plan a project with a step-by-step brief builder. Swiss poster style in white, black and signal red with moving circuit traces.">
 <meta name="description" content="${esc(meta.description)}">
 <link rel="canonical" href="${esc(url)}">
@@ -225,9 +232,9 @@ ${listed.map(p => `  <url><loc>${esc(base + '/' + (p.path === 'index.html' ? '' 
 `);
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
 writeFileSync(join(out, 'site.webmanifest'), JSON.stringify({
-  name: cfg.siteName, short_name: cfg.siteName, start_url: '/', display: 'browser',
+  name: cfg.siteName, short_name: cfg.siteName, start_url: './', scope: './', display: 'browser',
   background_color: '#ffffff', theme_color: '#e4002b',
-  icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }]
+  icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }]
 }, null, 2) + '\n');
 
 console.log(`Built ${built.length} pages into site/: ${built.map(p => p.path).join(', ')}`);
