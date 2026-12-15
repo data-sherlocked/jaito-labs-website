@@ -1,40 +1,344 @@
 {
-  "work": [
+  "products": [
     {
-      "type": "Product",
-      "title": "Bench meter",
-      "summary": "A handheld voltage and current meter with a custom board, a rugged enclosure and a phone app that logs every reading.",
-      "tags": ["Hardware", "Firmware", "Mobile app"],
-      "icon": "i-meter",
-      "link": "",
-      "sample": true
+      "title": "Munn",
+      "category": "Business",
+      "status": "Working build",
+      "icon": "i-chart",
+      "summary": "Demand forecasting and stock planning for distributors. Upload your sales history and get item-level forecasts, reorder advice, dead-stock alerts and a 13-week cash view, in plain language.",
+      "built": "Picks the best of several forecasting models for each item, adds weather, exchange-rate and holiday signals, and ranks where money is leaking. Around 31 screens with role-based logins, Excel and PDF export, and WhatsApp, email and Slack digests.",
+      "tags": [
+        "Forecasting",
+        "Inventory",
+        "React",
+        "Node.js"
+      ],
+      "featured": true,
+      "link": ""
     },
     {
-      "type": "Project",
-      "title": "Wireless sensor kit",
-      "summary": "Battery-powered temperature and humidity sensors that report to a cloud dashboard, with alerts when a reading goes out of range.",
-      "tags": ["PCB design", "Firmware", "Cloud", "Dashboard"],
-      "icon": "i-radio",
-      "link": "",
-      "sample": true
+      "title": "Quorum",
+      "category": "AI",
+      "status": "Live",
+      "icon": "i-debate",
+      "summary": "Two to five AI models debate your question over several rounds, cross-examine each other and agree on one verdict, with a confidence score and the dissent kept.",
+      "built": "Running online. A debate arena with rankings, saved advisory boards, a decision journal, PDF export, a REST API with an SDK, team accounts and billing.",
+      "tags": [
+        "AI",
+        "Next.js",
+        "API"
+      ],
+      "featured": true,
+      "link": ""
     },
     {
-      "type": "Project",
-      "title": "Production test fixture",
-      "summary": "A test jig and desktop app that checks every board at the end of the line and prints a pass or fail label.",
-      "tags": ["Test tools", "Desktop app"],
-      "icon": "i-check",
-      "link": "",
-      "sample": true
+      "title": "TN-DCR Studio",
+      "category": "Business",
+      "status": "Version 1.2",
+      "icon": "i-blueprint",
+      "summary": "Drafting and pre-scrutiny tools for AutoCAD, built on Tamil Nadu's 2019 building rules. Drawings come out with the exact layers the approval portal expects, and likely objections are flagged before you submit.",
+      "built": "Automatic layers, setbacks, site plans, parking, rooms, staircases and sections, a feasibility table, a one-step fix-up, an HTML scrutiny report and a floor-wise area statement. Ships as one loadable file with a user manual.",
+      "tags": [
+        "AutoCAD",
+        "AutoLISP",
+        "Architecture"
+      ],
+      "featured": true,
+      "link": ""
     },
     {
-      "type": "Project",
-      "title": "Orders and stock web app",
-      "summary": "A web app for a small manufacturer to track orders, stock and deliveries in one place, replacing a set of spreadsheets.",
-      "tags": ["Web app", "Cloud"],
+      "title": "FeeBell",
+      "category": "Business",
+      "status": "Prototype",
+      "icon": "i-bell",
+      "summary": "WhatsApp fee reminders and UPI collection for schools, tuition centres, gyms and hostels, in Tamil and English.",
+      "built": "The whole app works against simulated WhatsApp and payment services: Excel import, fee plans, scheduled reminders, one-tap UPI, WhatsApp receipts, cash and cheque entries, reconciliation and an overdue-fees dashboard.",
+      "tags": [
+        "WhatsApp",
+        "UPI",
+        "Payments"
+      ],
+      "link": ""
+    },
+    {
+      "title": "School app",
+      "category": "Business",
+      "status": "Live demo",
+      "icon": "i-school",
+      "summary": "A branded app for a CBSE school, in Tamil and English, with separate views for students, parents, teachers, the office and management.",
+      "built": "A Flutter app for web and Android with attendance, timetable, homework, results, digital ID cards, online fees, bus tracking, announcements and messaging. The live demo runs on sample data.",
+      "tags": [
+        "Flutter",
+        "Firebase",
+        "Android"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Passage",
+      "category": "Consumer",
+      "status": "Working build",
+      "icon": "i-globe",
+      "summary": "From wanting to work abroad to a signed offer. Passage finds employers that sponsor visas, matches their open jobs to you with a clear reason, and preps you for their interviews.",
+      "built": "Resume onboarding, a job feed with sponsorship evidence, interview prep packs, voice practice, an application tracker and an offer evaluator. Its companion, Hireline, adds a question bank, coding labs and mock interviews.",
+      "tags": [
+        "Careers",
+        "AI",
+        "Next.js"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Kovil",
+      "category": "Consumer",
+      "status": "Prototype",
+      "icon": "i-lamp",
+      "summary": "A Tamil devotional app: verified pooja booking with proof of the ceremony, live darshan, panchangam and donations, with a mode for families living abroad.",
+      "built": "A 59-screen app in Tamil and English with an elder-friendly voice mode, and a tested backend with a panchangam engine, payments with refunds, prasadam shipping and donation receipts. Bookings stay simulated until temples sign up.",
+      "tags": [
+        "Tamil",
+        "Payments",
+        "PWA"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Vettai",
+      "category": "Business",
+      "status": "Prototype",
+      "icon": "i-car",
+      "summary": "Used-car deal alerts for dealers in Tamil Nadu. It prices every listing against a learned fair value and alerts within minutes when a matching car appears below what it should cost.",
+      "built": "The full pipeline runs on a simulated market: collect, clean, de-duplicate, score and alert. Landed cost itemises road tax, NOC, registration and transport, and every score shows its reasons in rupees.",
+      "tags": [
+        "Pricing model",
+        "Alerts",
+        "Python"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Shortsmith",
+      "category": "AI",
+      "status": "Working build",
+      "icon": "i-video",
+      "summary": "An automated short-video studio. It picks topics, writes and narrates scripts, edits them against stock footage, checks quality and publishes, then learns from what performed.",
+      "built": "A command-line pipeline with free, low-cost and premium profiles, natural-looking edits and word-level captions, plus a quality gate, cost controls and AI disclosure built in.",
+      "tags": [
+        "Video",
+        "AI",
+        "Python"
+      ],
+      "link": ""
+    },
+    {
+      "title": "ContextAI",
+      "category": "AI",
+      "status": "Working build",
+      "icon": "i-stack",
+      "summary": "An AI chief of staff that connects your email, calendar, chat and documents, then briefs you before meetings, drafts replies and follows up.",
+      "built": "Daily digests, cited meeting briefs, grounded reply drafts and a live meeting copilot. It runs locally, with encryption at rest, personal-data redaction and an audit trail.",
+      "tags": [
+        "AI",
+        "Privacy",
+        "Python"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Prompt Corner",
+      "category": "AI",
+      "status": "Working build",
+      "icon": "i-mic",
+      "summary": "An AI rehearsal partner for theatre actors. It reads the other characters, listens to you and catches your line mistakes.",
+      "built": "Imports scripts from PDF, Word or scans, gives each character a voice, cues you and corrects you word by word. Six rehearsal modes, memorisation, readiness tracking and group rehearsal, and it works offline.",
+      "tags": [
+        "Speech",
+        "AI",
+        "Offline"
+      ],
+      "link": ""
+    },
+    {
+      "title": "IncorpOS",
+      "category": "Business",
+      "status": "Prototype",
+      "icon": "i-briefcase",
+      "summary": "Company registration and ongoing compliance for Indian founders, from choosing the right type of entity to a compliance calendar.",
+      "built": "An installable web app with an entity-type advisor, itemised costs, KYC and digital-signature setup, LLP agreement drafting, a status tracker, a compliance calendar and a document vault.",
+      "tags": [
+        "Compliance",
+        "PWA",
+        "React"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Godown AI",
+      "category": "Data tools",
+      "status": "Working build",
       "icon": "i-dash",
-      "link": "",
-      "sample": true
+      "summary": "Ask a question about your data in plain English and get a chart and a written answer, with every number traced back to the query that produced it.",
+      "built": "A web app and API with admin, analyst and viewer roles, personal data masked for viewers, CSV, Parquet and JSON upload, and a step that explains what drove a change.",
+      "tags": [
+        "Analytics",
+        "FastAPI",
+        "Next.js"
+      ],
+      "link": ""
+    },
+    {
+      "title": "ds-testkit",
+      "category": "Data tools",
+      "status": "Working build",
+      "icon": "i-check",
+      "summary": "A test framework for data-science projects. Add one config file and a two-line test, and it checks schemas, nulls, metrics, sample ratios and snapshots.",
+      "built": "Runners for seven project types, from forecasting and machine learning to A/B tests and dashboards, with 13 example projects and HTML and JSON reports.",
+      "tags": [
+        "Python",
+        "Testing",
+        "Data science"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Kubera",
+      "category": "Consumer",
+      "status": "Prototype",
+      "icon": "i-wallet",
+      "summary": "An automatic money manager: spending, net worth and financial health in one place, read from SMS, email and UPI.",
+      "built": "A web app with over 40 screens on sample data, covering spending, net worth, goals, debt, tax, insurance and subscriptions, plus a mobile app shell. Live data capture is the next step.",
+      "tags": [
+        "Finance",
+        "PWA",
+        "React Native"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Nirvog",
+      "category": "Consumer",
+      "status": "Prototype",
+      "icon": "i-heart",
+      "summary": "Health records for the whole family. Snap paper prescriptions into structured records, check medicine interactions, and look after parents in other cities.",
+      "built": "A prototype on sample data with prescription capture, plain-language trends, a care circle, an elder mode and an offline emergency card, in Tamil and English.",
+      "tags": [
+        "Health",
+        "Tamil",
+        "React"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Thiran",
+      "category": "Consumer",
+      "status": "Prototype",
+      "icon": "i-fit",
+      "summary": "An Indian fitness coach that plans what you train, eat and rest, adjusts when your body or calendar changes, and explains every change.",
+      "built": "A web prototype and an early Flutter app with a daily brief, a workout player, adaptive calories, an Indian food database in real portions (one idli, one ladle of sambar) and Tamil voice logging.",
+      "tags": [
+        "Fitness",
+        "Flutter",
+        "Tamil"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Rasa",
+      "category": "Consumer",
+      "status": "Prototype",
+      "icon": "i-pot",
+      "summary": "A voice-first kitchen companion in Tamil. It suggests dishes from what is in your pantry, builds a cart of only what is missing and guides you hands-free.",
+      "built": "A prototype with simulated AI: pantry-ranked dishes, store price comparison, expiry forecasts, hands-free cooking steps, meal planning and an elder mode.",
+      "tags": [
+        "Cooking",
+        "Voice",
+        "Tamil"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Vera",
+      "category": "Consumer",
+      "status": "Prototype",
+      "icon": "i-shirt",
+      "summary": "A style, grooming and presence coach that works from a photo. Encouraging by design: no appearance scores, and your own wardrobe first.",
+      "built": "Colour analysis, try-on previews, outfits from your own clothes, a packing planner, an on-device posture coach and a 30-day habit path, in Tamil and English, with your data kept on your device.",
+      "tags": [
+        "Style",
+        "On-device AI",
+        "React"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Idam",
+      "category": "Consumer",
+      "status": "Prototype",
+      "icon": "i-pin",
+      "summary": "Place discovery for Chennai that learns your taste: one tap gives you one place you will love, and why.",
+      "built": "An app on sample Chennai data that weighs mood, company and budget, suggests sunset spots and paired stops, and picks the driest day for a drive from a real weather forecast.",
+      "tags": [
+        "Discovery",
+        "Maps",
+        "PWA"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Sarathi",
+      "category": "Consumer",
+      "status": "Prototype",
+      "icon": "i-book",
+      "summary": "Government exam and jobs preparation in 13 Indian languages, with a deep Tamil track for TNPSC Group 4 and VAO.",
+      "built": "A prototype with 43 exams, an eligibility finder, an openings feed and an application tracker, plus a 90-day plan, practice questions, mock tests, a mistake notebook and spaced revision.",
+      "tags": [
+        "Education",
+        "Tamil",
+        "PWA"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Roadie",
+      "category": "Consumer",
+      "status": "Early prototype",
+      "icon": "i-road",
+      "summary": "A voice-first co-pilot for Indian road trips. It suggests only stops you can reach on your side of the road, and shows what each one costs the rest of your day.",
+      "built": "A full product and safety spec, a browser prototype with a passenger view and a family share card, and a local backend, on sample data for one South Indian route.",
+      "tags": [
+        "Voice AI",
+        "Travel",
+        "Maps"
+      ],
+      "link": ""
+    },
+    {
+      "title": "DualGuard",
+      "category": "Consumer",
+      "status": "MVP",
+      "icon": "i-mobile",
+      "summary": "Dual-SIM caller ID for Android. The same contact can show a different name and ringtone depending on which SIM they call.",
+      "built": "An Android app with per-SIM names and ringtones, business hours, outgoing-call rules, billable-call tagging with CSV export and missed-call reminders, plus encrypted storage and a biometric lock.",
+      "tags": [
+        "Android",
+        "Kotlin",
+        "Privacy"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Platter",
+      "category": "Consumer",
+      "status": "Prototype",
+      "icon": "i-search",
+      "summary": "A browser extension that adds better search, filters and list-building to food delivery sites, using only what is already on your screen.",
+      "built": "Multi-item search with typo-tolerant and Tamil-transliteration matching, veg, price and allergen filters, spend tracking, cross-restaurant comparison and a coupon optimiser. Not yet tuned on the live sites.",
+      "tags": [
+        "Browser extension",
+        "Tamil",
+        "JavaScript"
+      ],
+      "link": ""
     }
   ],
   "team": [

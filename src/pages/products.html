@@ -1,0 +1,32 @@
+<!--{"title":"Products","description":"Products built at Jaito Labs: forecasting and business tools, AI products and Tamil-first consumer apps, each marked live, working build or prototype.","nav":"products","priority":0.8}-->
+<section class="page-hero is-grey compact">
+  <div class="ph-text">
+    <p class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>Products</p>
+    <h1>Products</h1>
+    <p class="lead">{{product-count}} apps and tools built in our lab, from business software to Tamil-first apps for everyday life. Each one is marked with where it stands today.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="filters" role="group" aria-label="Filter products">
+    {{product-filters}}
+  </div>
+  <dl class="legend">
+    <div><dt><span class="pstatus is-live">Live</span></dt><dd>Running online now.</dd></div>
+    <div><dt><span class="pstatus">Working build</span></dt><dd>Works on real input; not launched yet.</dd></div>
+    <div><dt><span class="pstatus">Prototype</span></dt><dd>The full experience, on sample data.</dd></div>
+  </dl>
+  <div class="work-grid" id="work-grid">
+    {{product-grid}}
+  </div>
+</section>
+
+<section class="band grey">
+  <div class="split">
+    <h2>Want one of these, or something like it?</h2>
+    <div>
+      <p class="lead">If one of these fits your business, or you need something along the same lines, tell us about it. We can adapt a product to how you work, or build a new one with you.</p>
+      <p class="more-row"><a class="btn send" href="contact.html">Plan a project{{arrow}}</a></p>
+    </div>
+  </div>
+</section>

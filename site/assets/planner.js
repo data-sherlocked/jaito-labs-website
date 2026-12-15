@@ -148,13 +148,15 @@
       form.classList.add('sent');
       done.hidden = false;
       done.innerHTML = `<span class="big-check"></span><h2>Thanks, ${esc(d.name)}. Your brief has been sent.</h2>
-        <p>We will reply to ${esc(d.email)}. If anything changes in the meantime, email <a href="mailto:${esc(C.email)}">${esc(C.email)}</a>.</p>
+        <p>We will reply to ${esc(d.email)}. If anything changes in the meantime, ${C.whatsapp ? `message us on <a href="https://wa.me/${esc(C.whatsapp)}">WhatsApp</a> or ` : ''}email <a href="mailto:${esc(C.email)}">${esc(C.email)}</a>.</p>
         <a class="btn" href="index.html">Back to the home page</a>`;
       done.focus();
     };
     const offerFallback = msg => {
       status.textContent = msg;
       mailBtn.href = `mailto:${C.email}?subject=${encodeURIComponent('Project brief: ' + (data().need || 'New project'))}&body=${encodeURIComponent(brief)}`;
+      const wa = $('pl-wa');
+      if (wa && C.whatsapp) { wa.href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(brief)}`; wa.target = '_blank'; wa.rel = 'noopener'; }
       fallback.hidden = false;
     };
 
@@ -191,7 +193,9 @@
         offerFallback(`Your email app should open with the brief ready to send to ${C.email}. If it does not, copy the brief and email it to us.`);
         try { window.location.href = mailBtn.href; } catch (err) { /* blocked */ }
       } catch (err) {
-        offerFallback(`The brief could not be sent from this page. Copy it or open your email app, and send it to ${C.email}.`);
+        offerFallback(C.whatsapp
+          ? 'The brief could not be sent from this page. Send it to us on WhatsApp, or copy it or email it instead.'
+          : `The brief could not be sent from this page. Copy it or open your email app, and send it to ${C.email}.`);
       } finally {
         send.disabled = false;
       }

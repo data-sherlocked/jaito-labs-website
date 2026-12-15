@@ -2,7 +2,7 @@
 
 A fast static website for Jaito Labs, with no frameworks and no dependencies. A small Node script builds the pages from `src/` into `site/`, which is what gets deployed.
 
-**Pages:** Home, Software, Hardware, Work, About (team and FAQ), Plan a project (the project planner), Privacy, 404.
+**Pages:** Home, Software, Hardware, Products, About (team and FAQ), Plan a project (the project planner), Privacy, 404.
 
 ## Quick start
 
@@ -34,15 +34,20 @@ You only need two files for day-to-day changes. Rebuild after editing either one
 
 Empty fields are simply left out of the page.
 
-### `src/content.json`: work, team and FAQ
+### `src/content.json`: products, team and FAQ
 
-- **`work`**: your products and projects. `type` is `Product` or `Project` (the Work page filters by it), `icon` is one of the icon names below, `link` is optional, and `tags` are short labels.
+- **`products`**: the Products page and the home page preview. Each product has:
+  - `category`: the Products page builds its filter buttons from these (now Business, AI, Consumer and Data tools).
+  - `status`: the badge on the card, such as `Live`, `Working build` or `Prototype`. A status starting with "Live" gets a pulsing red dot.
+  - `summary` (what it is) and `built` (shown under "What's built" on the card).
+  - `tags`, `icon` (one of the names below), and optional `link` and `linkLabel` for a live site or demo.
+  - `featured: true` puts the product on the home page (the first three featured products) with a red card.
 - **`team`**: people. `photo` is optional (put the image in `site/images/` and use `images/name.jpg`); without one, `initials` are shown.
 - **`faq`**: questions and answers for the About page.
 
-Every entry that came with the site has `"sample": true`, which shows a **Sample** badge on it. Replace the text with your own and delete the `sample` line (or set it to `false`). The FAQ answers are drafts: check each one says what you actually offer.
+The team and FAQ entries that came with the site have `"sample": true`, which shows a **Sample** badge on it. Replace the text with your own and delete the `sample` line (or set it to `false`). The FAQ answers are drafts: check each one says what you actually offer.
 
-Icon names: `i-web i-mobile i-cloud i-dash i-term i-support i-pcb i-chip i-cube i-meter i-radio i-stack i-search i-design i-check i-launch i-team`.
+Icon names: `i-web i-mobile i-cloud i-dash i-term i-support i-pcb i-chip i-cube i-meter i-radio i-stack i-search i-design i-check i-launch i-team i-pin i-chart i-debate i-blueprint i-bell i-school i-globe i-lamp i-car i-video i-mic i-briefcase i-wallet i-heart i-fit i-pot i-shirt i-book i-road`.
 
 ### Page text
 
@@ -88,7 +93,7 @@ Then point your domain at the host, and set `siteUrl` to match.
 
 - [ ] Real email in `email` and real domain in `siteUrl`
 - [ ] Phone, WhatsApp, city and hours, if you want them shown
-- [ ] Your products and projects in `work`, with `sample` removed
+- [ ] Product statuses checked, and links added for anything live (such as Quorum and the school app demo)
 - [ ] Your team in `team`, with photos if you have them
 - [ ] FAQ answers checked
 - [ ] Privacy policy reviewed (`src/pages/privacy.html` is a template, not legal advice)
@@ -99,7 +104,7 @@ Then point your domain at the host, and set `siteUrl` to match.
 
 - `build.mjs`: reads `src/`, fills in the shared pieces and content, and writes `site/*.html`, `sitemap.xml`, `robots.txt` and `site.webmanifest`.
 - `site/assets/styles.css`: all styles, with light and dark themes.
-- `site/assets/main.js`: menu, scroll effects, animations, work filters.
+- `site/assets/main.js`: menu, scroll effects, animations, product filters.
 - `site/assets/planner.js`: the project planner.
 - `site/assets/device3d.js`: the 3D "Take a tool apart" section on the home page. It loads three.js from a CDN only when the section comes into view, and falls back to a message on devices without WebGL.
 - Animations are turned off for visitors who ask their system for reduced motion.

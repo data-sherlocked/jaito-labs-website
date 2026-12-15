@@ -1,6 +1,6 @@
 // Builds the static site into ./site from ./src.
 // Usage: node build.mjs
-// Edit src/site.config.json (contact details, form, analytics) and src/content.json (work, team, FAQ),
+// Edit src/site.config.json (contact details, form, analytics) and src/content.json (products, team, FAQ),
 // then run this script. Files in site/assets are edited directly and are not touched by the build.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -18,6 +18,7 @@ const base = cfg.siteUrl.replace(/\/$/, '');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const jsonScript = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const digits = s => String(s).replace(/[^\d]/g, '');
+const waLink = (text = 'Hi Jaito Labs, I would like to talk about a project.') => `https://wa.me/${digits(cfg.whatsapp)}?text=${encodeURIComponent(text)}`;
 const icon = (id, cls = 'ic') => `<svg class="${cls}" aria-hidden="true"><use href="#${esc(id)}"/></svg>`;
 const arrow = '<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg>';
 
@@ -29,21 +30,29 @@ const sampleNote = (list, where) => cfg.showSampleNotes && list.some(x => x.samp
   ? `<p class="sample-note">Sample entries: replace them with your own in ${where}.</p>` : '';
 
 // Generated blocks, used in pages as {{name}}
-const workCard = w => `<article class="work-card" data-type="${esc(w.type)}">
-  <div class="wc-art ${w.type === 'Product' ? 'is-product' : ''}">${icon(w.icon || 'i-pcb')}${w.sample ? '<span class="sample">Sample</span>' : ''}</div>
+const liveStatus = s => /^live/i.test(s || '');
+const productCard = w => {
+  const cat = w.category || w.type || '';
+  return `<article class="work-card" data-type="${esc(cat)}">
+  <div class="wc-art ${w.featured ? 'is-product' : ''}">${icon(w.icon || 'i-cube')}${w.status ? `<span class="pstatus${liveStatus(w.status) ? ' is-live' : ''}">${esc(w.status)}</span>` : ''}${w.sample ? '<span class="sample">Sample</span>' : ''}</div>
   <div class="wc-body">
-    <span class="wc-type">${esc(w.type)}</span>
+    <span class="wc-type">${esc(cat)}</span>
     <h3>${esc(w.title)}</h3>
     <p>${esc(w.summary)}</p>
+    ${w.built ? `<details class="wc-more"><summary>What's built</summary><p>${esc(w.built)}</p></details>` : ''}
     <ul class="tags">${(w.tags || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-    ${w.link ? `<a class="wc-link" href="${esc(w.link)}">View details${arrow}</a>` : ''}
+    ${w.link ? `<a class="wc-link" href="${esc(w.link)}">${esc(w.linkLabel || 'Visit')}${arrow}</a>` : ''}
   </div>
 </article>`;
+};
+const products = content.products || [];
+const categories = [...new Set(products.map(p => p.category || p.type).filter(Boolean))];
+const featured = products.filter(p => p.featured).concat(products.filter(p => !p.featured)).slice(0, 3);
 
 const contactItems = () => {
   const items = [[ 'i-mail', 'Email', `<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>` ]];
   if (cfg.phone) items.push(['i-phone', 'Phone', `<a href="tel:${esc(cfg.phone.replace(/\s/g, ''))}">${esc(cfg.phone)}</a>`]);
-  if (cfg.whatsapp) items.push(['i-chat', 'WhatsApp', `<a href="https://wa.me/${digits(cfg.whatsapp)}">Chat on WhatsApp</a>`]);
+  if (cfg.whatsapp) items.push(['i-chat', 'WhatsApp', `<a href="${esc(waLink())}">Chat on WhatsApp</a>`]);
   const place = cfg.address || cfg.city;
   if (place) items.push(['i-pin', 'Location', `<a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(place)}">${esc(place)}</a>`]);
   if (cfg.hours) items.push(['i-clock', 'Hours', esc(cfg.hours)]);
@@ -54,8 +63,11 @@ const blocks = {
   'arrow': arrow,
   'year': String(year),
   'email': esc(cfg.email),
-  'work-grid': content.work.map(workCard).join('\n') + sampleNote(content.work, 'src/content.json'),
-  'work-preview': content.work.slice(0, 3).map(workCard).join('\n') + sampleNote(content.work.slice(0, 3), 'src/content.json'),
+  'product-count': String(products.length),
+  'product-grid': products.map(productCard).join('\n') + sampleNote(products, 'src/content.json'),
+  'product-preview': featured.map(productCard).join('\n') + sampleNote(featured, 'src/content.json'),
+  'product-filters': [`<button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="n">${products.length}</span></button>`]
+    .concat(categories.map(c => `<button class="chip" type="button" data-filter="${esc(c)}" aria-pressed="false">${esc(c)} <span class="n">${products.filter(p => (p.category || p.type) === c).length}</span></button>`)).join('\n    '),
   'team': content.team.map(p => `<article class="person">
   <div class="avatar">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" width="320" height="320">` : `<span>${esc(p.initials || p.name.slice(0, 2))}</span>`}${p.sample ? '<span class="sample">Sample</span>' : ''}</div>
   <h3>${esc(p.name)}</h3><p class="role">${esc(p.role)}</p><p>${esc(p.bio)}</p>
@@ -64,6 +76,8 @@ const blocks = {
   'faq': content.faq.map(f => `<details><summary>${esc(f.q)}<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>${esc(f.a)}</p></div></details>`).join('\n')
     + (cfg.showSampleNotes && content.faq.some(f => f.sample) ? '<p class="sample-note">Draft answers: confirm or edit them in src/content.json.</p>' : ''),
   'contact-items': contactItems(),
+  'cta-chat': cfg.whatsapp ? `<a class="btn ghost" href="${esc(waLink())}">WhatsApp us</a>` : '',
+  'wa-fallback': cfg.whatsapp ? '<a class="btn send" id="pl-wa" href="#">Send on WhatsApp</a>' : '',
   'netlify-form': cfg.form.provider === 'netlify' ? `<form name="project-brief" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="bot-field"><input name="need"><input name="stage"><input name="includes"><input name="timeline"><input name="budget">
   <input name="name"><input name="email"><input name="company"><input name="phone"><textarea name="details"></textarea><textarea name="brief"></textarea>
@@ -74,7 +88,7 @@ const fill = html => html
   .replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => { if (!(n in partials)) throw new Error('Missing partial ' + n); return partials[n]; })
   .replace(/\{\{([\w-]+)\}\}/g, (m, n) => (n in blocks ? blocks[n] : m));
 
-const NAV = [['software.html', 'Software'], ['hardware.html', 'Hardware'], ['work.html', 'Work'], ['about.html', 'About']];
+const NAV = [['software.html', 'Software'], ['hardware.html', 'Hardware'], ['products.html', 'Products'], ['about.html', 'About']];
 
 const analytics = () => {
   const a = cfg.analytics || {};
@@ -100,12 +114,12 @@ function layout(meta, body) {
   const footerContact = [
     `<li><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></li>`,
     cfg.phone ? `<li><a href="tel:${esc(cfg.phone.replace(/\s/g, ''))}">${esc(cfg.phone)}</a></li>` : '',
-    cfg.whatsapp ? `<li><a href="https://wa.me/${digits(cfg.whatsapp)}">WhatsApp</a></li>` : '',
+    cfg.whatsapp ? `<li><a href="${esc(waLink())}">WhatsApp</a></li>` : '',
     cfg.linkedin ? `<li><a href="${esc(cfg.linkedin)}">LinkedIn</a></li>` : '',
     cfg.github ? `<li><a href="${esc(cfg.github)}">GitHub</a></li>` : '',
     (cfg.city ? `<li class="plain">${esc(cfg.city)}</li>` : '')
   ].join('');
-  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: cfg.siteName, url: base + '/', logo: base + '/icon-512.png', email: cfg.email,
+  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: cfg.siteName, url: base + '/', logo: base + '/icon-512.png', email: cfg.email, ...(cfg.phone ? { telephone: cfg.phone.replace(/\s/g, '') } : {}),
     description: 'Jaito Labs designs and builds software and hardware tools.' };
   return `<!DOCTYPE html>
 <html lang="en">
@@ -113,7 +127,7 @@ function layout(meta, body) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${meta.base ? `<base href="${esc(meta.base)}">\n` : ''}<title>${esc(title)}</title>
-<meta name="claude:search" content="Multi-page company website for Jaito Labs, an engineering firm that builds software and hardware tools. Visitors explore software, hardware and connected-product services, rotate and explode an interactive 3D model of a handheld tool, browse work and team, read FAQs and plan a project with a step-by-step brief builder. Swiss poster style in white, black and signal red with moving circuit traces.">
+<meta name="claude:search" content="Multi-page company website for Jaito Labs, an engineering firm that builds software and hardware tools. Visitors explore software, hardware and connected-product services, rotate and explode an interactive 3D model of a handheld tool, browse a catalogue of 24 products from forecasting and AI tools to Tamil-first consumer apps, meet the team, read FAQs and plan a project with a step-by-step brief builder. Swiss poster style in white, black and signal red with moving circuit traces.">
 <meta name="description" content="${esc(meta.description)}">
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="website">
@@ -166,7 +180,7 @@ ${body.trim()}
     </div>
     <div>
       <h3>What we build</h3>
-      <ul><li><a href="software.html">Software</a></li><li><a href="hardware.html">Hardware</a></li><li><a href="work.html">Work</a></li></ul>
+      <ul><li><a href="software.html">Software</a></li><li><a href="hardware.html">Hardware</a></li><li><a href="products.html">Products</a></li></ul>
     </div>
     <div>
       <h3>Company</h3>
@@ -182,7 +196,7 @@ ${body.trim()}
     <a class="top-link" href="#main">Back to top</a>
   </div>
 </footer>
-${cfg.whatsapp ? `<a class="fab-wa" href="https://wa.me/${digits(cfg.whatsapp)}" aria-label="Chat with us on WhatsApp">${icon('i-chat')}</a>\n` : ''}<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+${cfg.whatsapp ? `<a class="fab-wa" href="${esc(waLink())}" aria-label="Chat with us on WhatsApp">${icon('i-chat')}</a>\n` : ''}<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
 <script>window.JAITO=${jsonScript(publicConfig)}</script>
 <script src="assets/main.js" defer></script>
 ${(meta.scripts || []).map(s => `<script src="${esc(s)}" defer></script>`).join('\n')}
